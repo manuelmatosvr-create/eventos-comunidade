@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos da Comunidade</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📅</div>
+        <div>
+          <h1>Eventos da Comunidade</h1>
+          <p class="brand-subtitle">Descubra e compartilhe eventos via GitHub</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar eventos, locais ou organizadores..."
+          aria-label="Buscar eventos"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="createEventBtn" class="btn btn-primary" type="button">
+          + Criar evento
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2 class="panel-title">Explorar</h2>
+        <nav class="nav-tabs" aria-label="Visualizações">
+          <button class="nav-tab active" data-view="upcoming" type="button">
+            <span>Próximos eventos</span>
+            <span class="count-pill" id="countUpcoming">0</span>
+          </button>
+          <button class="nav-tab" data-view="interested" type="button">
+            <span>Tenho interesse</span>
+            <span class="count-pill" id="countInterested">0</span>
+          </button>
+          <button class="nav-tab" data-view="past" type="button">
+            <span>Eventos passados</span>
+            <span class="count-pill" id="countPast">0</span>
+          </button>
+        </nav>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Formato</h2>
+        <div class="format-filters" id="formatFilters">
+          <button class="chip active" data-format="all" type="button">Todos</button>
+          <button class="chip" data-format="Presencial" type="button">Presencial</button>
+          <button class="chip" data-format="Online" type="button">Online</button>
+          <button class="chip" data-format="Híbrido" type="button">Híbrido</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Categorias</h2>
+        <div class="category-list" id="categoryFilters"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="localBanner" class="info-banner hidden">
+        <span>Modo preview local (`file://`): carregando eventos de exemplo. Use <code>.\preview.ps1</code> ou o GitHub Pages para ler <code>data/events.json</code>.</span>
+      </div>
+
+      <div class="content-header">
+        <div>
+          <h2 id="viewHeading">Próximos eventos</h2>
+          <p id="resultsMeta" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="eventsGrid" class="events-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🗓️</div>
+        <h3>Nenhum evento encontrado</h3>
+        <p>Tente ajustar os filtros ou envie o primeiro evento para a comunidade!</p>
+        <button id="emptyCreateBtn" class="btn btn-primary" type="button">+ Criar evento</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalhes do evento -->
+  <dialog id="eventModal" class="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeEventModal" aria-label="Fechar" type="button">✕</button>
+      <div id="modalCover" class="modal-cover"></div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modalBadges"></div>
+        <p class="modal-date" id="modalDate"></p>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta">
+          <div><strong>Local:</strong> <span id="modalLocation"></span></div>
+          <div><strong>Organizador:</strong> <span id="modalOrganizer"></span></div>
+        </div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-actions">
+          <button id="modalInterestBtn" class="btn btn-primary" type="button">★ Tenho interesse</button>
+          <button id="modalCalendarBtn" class="btn btn-secondary" type="button">Adicionar à agenda (.ics)</button>
+          <a id="modalExternalLink" class="btn btn-secondary hidden" target="_blank" rel="noopener noreferrer">Abrir página do evento</a>
+          <button id="modalShareBtn" class="btn btn-ghost" type="button">Copiar resumo</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal para criar / enviar evento -->
+  <dialog id="createModal" class="modal">
+    <div class="modal-card modal-create">
+      <button class="modal-close" id="closeCreateModal" aria-label="Fechar" type="button">✕</button>
+      <div class="modal-body">
+        <h2>Publicar um novo evento</h2>
+        <p class="muted">
+          No GitHub, qualquer pessoa pode enviar eventos usando o formulário oficial (sem precisar programar).
+        </p>
+
+        <div class="github-cta-box">
+          <div>
+            <strong>Enviar pelo GitHub (Público)</strong>
+            <p class="muted small">Abre o formulário de Issue do repositório. Após aprovação, aparece aqui automaticamente.</p>
+          </div>
+          <a id="githubIssueLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Abrir formulário no GitHub
+          </a>
+          <p id="repoHint" class="muted small hidden"></p>
+        </div>
+
+        <hr class="divider" />
+
+        <details class="local-test-details">
+          <summary>Ou testar adicionando um rascunho local (só neste navegador)</summary>
+          <form id="localEventForm" class="local-form">
+            <label>
+              Nome do evento *
+              <input name="title" required placeholder="Ex: Encontro de Domingo" />
+            </label>
+            <div class="form-row">
+              <label>
+                Data e hora de início *
+                <input name="startDate" type="datetime-local" required />
+              </label>
+              <label>
+                Formato *
+                <select name="format">
+                  <option value="Presencial">Presencial</option>
+                  <option value="Online">Online</option>
+                  <option value="Híbrido">Híbrido</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Categoria *
+                <select name="category">
+                  <option>Social &amp; Comunidade</option>
+                  <option>Música &amp; Cultura</option>
+                  <option>Tecnologia</option>
+                  <option>Esportes &amp; Bem-estar</option>
+                  <option>Gastronomia</option>
+                  <option>Educação &amp; Workshops</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+              <label>
+                Organizador(a) *
+                <input name="organizer" required placeholder="Seu nome ou grupo" />
+              </label>
+            </div>
+            <label>
+              Local ou Link *
+              <input name="location" required placeholder="Endereço ou plataforma" />
+            </label>
+            <label>
+              Link externo (Facebook, site, etc.)
+              <input name="externalLink" type="url" placeholder="https://www.facebook.com/events/..." />
+            </label>
+            <label>
+              Descrição *
+              <textarea name="description" rows="3" required placeholder="Detalhes sobre o evento..."></textarea>
+            </label>
+            <button class="btn btn-secondary" type="submit">Salvar rascunho local</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
