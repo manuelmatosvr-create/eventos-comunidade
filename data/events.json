@@ -1,0 +1,42 @@
+[
+  {
+    "id": "encontro-musica-independente-2026-12-12",
+    "title": "Encontro de Música Independente na Praça",
+    "category": "Música & Cultura",
+    "format": "Presencial",
+    "startDate": "2026-12-12T17:00",
+    "endDate": "2026-12-12T22:00",
+    "location": "Praça das Artes - Centro",
+    "organizer": "Coletivo Som na Praça",
+    "externalLink": "https://www.facebook.com/events/",
+    "description": "Tarde de música autoral ao ar livre com bandas locais, feira de vinil e praça de alimentação colaborativa. Entrada gratuita e aberta para todas as idades.",
+    "submittedBy": "comunidade",
+    "createdAt": "2026-12-01T18:00:00Z"
+  },
+  {
+    "id": "meetup-projetos-abertos-2026-12-18",
+    "title": "Meetup Online: Criando Comunidades com Código Aberto",
+    "category": "Tecnologia",
+    "format": "Online",
+    "startDate": "2026-12-18T19:30",
+    "endDate": "2026-12-18T21:00",
+    "location": "Transmissão ao vivo (Link após inscrição)",
+    "organizer": "Rede Dev Aberta",
+    "description": "Bate-papo prático sobre como usar repositórios no GitHub, GitHub Pages e Actions para organizar agendas comunitárias, projetos locais e eventos gratuitos.",
+    "submittedBy": "comunidade",
+    "createdAt": "2026-12-01T18:05:00Z"
+  },
+  {
+    "id": "caminhada-fotografica-parque-2026-12-20",
+    "title": "Caminhada Fotográfica & Piquenique de Fim de Ano",
+    "category": "Social & Comunidade",
+    "format": "Presencial",
+    "startDate": "2026-12-20T09:30",
+    "endDate": "2026-12-20T13:00",
+    "location": "Parque Municipal - Portão Principal",
+    "organizer": "Grupo Olhar Urbano",
+    "description": "Encontro descontraído para fotografar o parque com celular ou câmera e compartilhar um piquenique coletivo. Traga algo leve para dividir e água.",
+    "submittedBy": "comunidade",
+    "createdAt": "2026-12-01T18:10:00Z"
+  }
+]
