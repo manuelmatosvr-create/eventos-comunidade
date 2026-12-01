@@ -1,0 +1,106 @@
+name: Novo Evento
+description: Publique um evento no mural da comunidade (estilo Eventos do Facebook)
+title: "[Evento]: "
+labels: ["evento", "pendente"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os dados abaixo para enviar seu evento! Assim que um administrador aprovar (adicionando a label `aprovado`), o evento aparecerá automaticamente no site.
+
+  - type: input
+    id: title
+    attributes:
+      label: Nome do evento
+      description: Um título claro e direto para o evento.
+      placeholder: "Ex: Encontro de Música Independente no Parque"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      options:
+        - Social & Comunidade
+        - Música & Cultura
+        - Tecnologia
+        - Esportes & Bem-estar
+        - Gastronomia
+        - Educação & Workshops
+        - Outro
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Formato
+      options:
+        - Presencial
+        - Online
+        - Híbrido
+    validations:
+      required: true
+
+  - type: input
+    id: start_date
+    attributes:
+      label: Data e hora de início (AAAA-MM-DD HH:MM)
+      description: Use o formato 2026-12-20 19:00 (horário local).
+      placeholder: "2026-12-20 19:00"
+    validations:
+      required: true
+
+  - type: input
+    id: end_date
+    attributes:
+      label: Data e hora de término (opcional, AAAA-MM-DD HH:MM)
+      placeholder: "2026-12-20 22:30"
+    validations:
+      required: false
+
+  - type: input
+    id: location
+    attributes:
+      label: Local ou Plataforma
+      description: Endereço completo (se presencial) ou plataforma (se online).
+      placeholder: "Ex: Parque Ibirapuera - Portão 3, São Paulo / Google Meet"
+    validations:
+      required: true
+
+  - type: input
+    id: organizer
+    attributes:
+      label: Organizador(a)
+      description: Nome da pessoa, coletivo ou página organizadora.
+      placeholder: "Ex: Coletivo Som na Praça"
+    validations:
+      required: true
+
+  - type: input
+    id: external_link
+    attributes:
+      label: Link do evento (Facebook, Sympla, Instagram, site, etc.)
+      description: Link opcional para página do evento no Facebook ou inscrições.
+      placeholder: "https://www.facebook.com/events/..."
+    validations:
+      required: false
+
+  - type: input
+    id: cover_image
+    attributes:
+      label: URL da imagem de capa (opcional)
+      description: Link direto (https://...) para uma imagem horizontal de capa.
+      placeholder: "https://images.unsplash.com/..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do evento
+      description: Conte o que vai acontecer, programação, se é gratuito ou pago, etc.
+      placeholder: "Venha participar! Teremos música ao vivo, feira criativa e espaço aberto para toda a família."
+    validations:
+      required: true
